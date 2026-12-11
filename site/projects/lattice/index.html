@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lattice: network and map workbench | Conscious Robot</title>
+<meta name="description" content="Case study (in progress): Lattice, a browser-based workbench for exploring org charts, communication networks and geolocated records, with private-by-default handling of data.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="/">&larr; Conscious Robot</a></nav>
+
+  <p class="tag">Case study &middot; in progress</p>
+  <h1>Lattice</h1>
+  <p class="lead">A workbench that runs entirely in the browser for exploring networks: who reports to whom, who actually talks to whom, and where events happen. Drop in a file, check how it was read, and see the structure.</p>
+
+  <dl class="meta">
+    <dt>Role</dt><dd>Design and development (Conscious Robot)</dd>
+    <dt>Stack</dt><dd>JavaScript, Vite, sigma.js, graphology, Vitest, Playwright</dd>
+    <dt>Year</dt><dd>2026</dd>
+    <dt>Status</dt><dd>In active development.</dd>
+  </dl>
+
+  <p>All data on this page is invented. The screenshots use a synthetic 251-person company generated for this write-up and the app's built-in generated examples. No client or employer data was used.</p>
+
+  <h2>The problem</h2>
+  <p>An org chart shows how a company is supposed to work. The communication network shows how it does work, and the two rarely match. Spotting silos, the people who bridge teams, and how wide each manager's reach is usually means exporting data into heavyweight tools or building one-off dashboards. Lattice is meant to make that a drag-and-drop job, without sending anyone's data anywhere.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Reads what you give it.</strong> CSV node and edge lists, GEXF, GraphML, JSON, GeoJSON, and folders of linked notes. Before anything is built, an import sheet shows how each file was understood and which columns became which roles.</li>
+    <li><strong>Five org layouts.</strong> Top-down tree, left to right, rings, packed team bubbles and an indented outline, with switches for levels shown, colour by level and size by direct reports.</li>
+    <li><strong>Network view.</strong> Force-directed layout of any graph, coloured by attribute such as department, so structure that the chart hides becomes visible.</li>
+    <li><strong>Places and journeys.</strong> Records with coordinates or addresses can be placed on a map, and timed records can be followed through time. Positions found this way are labelled as inferred or approximate.</li>
+    <li><strong>Private by default.</strong> Nothing is requested on load. The basemap is opt-in and says what it sends. Fields that look like credentials are dropped on import.</li>
+  </ul>
+
+  <h2>Org structure and the network</h2>
+  <figure>
+    <img src="/assets/Lattice/org-teams.png" width="1100" height="575" alt="A synthetic company of 251 people drawn as packed team bubbles in six department colours, each manager in the middle of their team, with one chief executive node at the centre." loading="lazy">
+    <figcaption>The formal structure: 251 invented people laid out as teams, each manager at the centre of their bubble, coloured by department.</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/Lattice/network.png" width="1100" height="575" alt="The same synthetic company drawn as a force-directed network, with people pulled into department clusters by their message links and connecting lines running between clusters." loading="lazy">
+    <figcaption>The same people laid out by their links to each other, with reporting lines and message links together. Clusters form where people talk; the lines between them show who connects departments.</figcaption>
+  </figure>
+
+  <h2>Scale</h2>
+  <p>Lattice ships with a generated benchmark: 20,000 nodes and 98,311 edges in 48 planted communities. Loading it and laying it out took 5 to 11 seconds across two runs in headless Chromium under WSL with software rendering (no GPU). Frame rate and memory figures on real hardware are still to be measured, so none are claimed here.</p>
+  <figure>
+    <img src="/assets/Lattice/benchmark.png" width="1000" height="620" alt="Twenty thousand nodes drawn as dozens of round clusters, a handful coloured and the rest grey." loading="lazy">
+    <figcaption>The 20,000-node generated benchmark. Planted communities show up as distinct clusters.</figcaption>
+  </figure>
+
+  <figure>
+    <video controls preload="none" playsinline width="1440" height="590" poster="/assets/Lattice/benchmark-poster.jpg">
+      <source src="/assets/Lattice/benchmark-demo.mp4" type="video/mp4">
+    </video>
+    <figcaption>Loading the generated benchmark from the Examples menu (36 seconds, no sound).</figcaption>
+  </figure>
+
+  <h2>Places</h2>
+  <p>Records that carry coordinates or addresses can be pulled out of the network layout and placed on a map. The example below is an invented drone-survey flight log: one aircraft and the sites it visited, first as a graph and then placed by coordinates over a satellite basemap.</p>
+  <figure>
+    <video controls preload="none" playsinline width="1254" height="494" poster="/assets/Lattice/geo-poster.jpg">
+      <source src="/assets/Lattice/geo-demo.mp4" type="video/mp4">
+    </video>
+    <figcaption>A synthetic flight log laid out as a graph, then placed on the map (37 seconds, no sound). Basemap imagery: Esri and its data providers, loaded only when the map is switched on.</figcaption>
+  </figure>
+
+  <h2>How it is built</h2>
+  <p>The logic that does the work (graph building, org layout, importing, statistics) lives in small pure modules with unit tests and a configured 100% coverage gate. The interface layer is covered by browser tests that drive the built app in Chrome. The statistics are documented, including what is observed and what is only inferred, and the app labels inferred results as guesses.</p>
+
+  <footer>&copy; <span id="y">2026</span> Conscious Robot LLC &middot; <a href="/">All projects</a></footer>
+</div>
+<script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
