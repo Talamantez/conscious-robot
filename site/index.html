@@ -3,35 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conscious Robot LLC</title>
-<meta name="description" content="Conscious Robot LLC: software development and consulting in Seattle, WA. Site under construction.">
-<style>
-  :root { color-scheme: dark light; --bg:#0e1116; --fg:#e8ecf1; --muted:#9aa6b2; --accent:#7ee0b5; }
-  @media (prefers-color-scheme: light) { :root { --bg:#f7f8fa; --fg:#14181d; --muted:#56616d; --accent:#0a7a52; } }
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:2rem;
-         background:var(--bg); color:var(--fg);
-         font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:34rem; }
-  h1 { font-size:clamp(2rem,6vw,3rem); line-height:1.1; margin:0 0 .5rem; letter-spacing:-.02em; }
-  .tag { color:var(--accent); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:.8rem; margin:0 0 1rem; }
-  p { margin:.75rem 0; color:var(--muted); }
-  a { color:var(--accent); }
-  a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-  footer { margin-top:2.5rem; font-size:.85rem; color:var(--muted); }
-</style>
+<title>Conscious Robot LLC: software and tools, Seattle</title>
+<meta name="description" content="Conscious Robot LLC builds web applications and tools for community organizations. Selected projects and case studies.">
+<link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-<main>
+<div class="wrap">
   <p class="tag">Seattle, WA</p>
   <h1>Conscious Robot</h1>
-  <p>Software development and consulting. We build web applications and tools, from first conversation through design, development and deployment.</p>
-  <p>This site is being rebuilt. For now, the best way to reach us is email.</p>
-  <p><a id="mail" href="mailto:hello@conscious-robot.com">hello&#64;conscious-robot.com</a></p>
+  <p class="lead">Software development and consulting. We build web applications and tools, from the first conversation through design, development and deployment.</p>
+
+  <h2>Selected projects</h2>
+  <div class="cards">
+    <a class="card" href="/projects/nami-resource-roadmap/">
+      <span class="status">Case study</span>
+      <h3>Resource Roadmap for NAMI Seattle</h3>
+      <p>A browser-based publishing tool for editing a 13-chapter mental health resource guide and exporting it as a print-ready PDF.</p>
+    </a>
+    <div class="card soon">
+      <span class="status">In progress</span>
+      <h3>Lattice</h3>
+      <p>Network visualization and benchmark. Case study coming.</p>
+    </div>
+    <div class="card soon">
+      <span class="status">In progress</span>
+      <h3>Business intelligence dashboards</h3>
+      <p>Interactive dashboards built on public data. Coming.</p>
+    </div>
+  </div>
+
+  <h2>Contact</h2>
+  <p>The best way to reach us is email: <a href="mailto:hello@conscious-robot.com">hello&#64;conscious-robot.com</a></p>
+
   <footer>&copy; <span id="y">2026</span> Conscious Robot LLC</footer>
-</main>
-<script>
-  document.getElementById("y").textContent = new Date().getFullYear();
-</script>
+</div>
+<script>document.getElementById("y").textContent = new Date().getFullYear();</script>
 </body>
 </html>

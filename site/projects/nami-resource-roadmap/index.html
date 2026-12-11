@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resource Roadmap for NAMI Seattle | Conscious Robot</title>
+<meta name="description" content="Case study: a browser-based publishing tool that lets NAMI Seattle edit its mental health resource guide and export a print-ready PDF.">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="/">&larr; Conscious Robot</a></nav>
+
+  <p class="tag">Case study</p>
+  <h1>Resource Roadmap for NAMI Seattle</h1>
+  <p class="lead">A publishing tool that lets staff and volunteers edit a 13-chapter mental health resource guide in the browser and export it as a paginated PDF with a cover and table of contents.</p>
+
+  <dl class="meta">
+    <dt>Client</dt><dd>NAMI Seattle</dd>
+    <dt>Role</dt><dd>Design and development (Conscious Robot)</dd>
+    <dt>Stack</dt><dd>Deno, Fresh, Preact, TypeScript, Twind, pdf-lib, IndexedDB</dd>
+    <dt>Year</dt><dd>2024</dd>
+  </dl>
+
+  <h2>The problem</h2>
+  <p>NAMI Seattle's resource guide covers topics from crisis response and treatment to housing, employment, guardianship and HIPAA. It is revised regularly by staff and volunteers who are not software people, and it has to end up as a clean printed document.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Edit in place.</strong> Click a chapter title, description, section or sub-section and type. No separate editor and no markup.</li>
+    <li><strong>Structure the guide.</strong> Add, remove and reorder chapters, add or remove sections and sub-sections, give each chapter a cover image, and choose which chapters go into a given printing.</li>
+    <li><strong>Find things fast.</strong> Search across every chapter, with matches highlighted.</li>
+    <li><strong>Keep versions.</strong> Save named versions of the whole guide, switch between them, and export one as JSON.</li>
+    <li><strong>Export a real document.</strong> One click generates a PDF with a cover page, a table of contents and page numbering.</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <p>The editor runs entirely in the browser and keeps the guide in the browser's own storage, so there are no accounts to manage and no content database to secure. A small server route builds the PDF on demand with pdf-lib, laying out the cover, the contents page and every chapter with its images. The interface is built with Fresh and Preact islands, written in TypeScript on Deno.</p>
+
+  <h2>The tool</h2>
+  <figure>
+    <img src="/assets/NAMI/home.png" width="1882" height="812" alt="The Resource Roadmap start page with the NAMI Seattle logo, a dark control panel with file import, print and version buttons, and a live preview of the Introduction chapter on the right." loading="lazy">
+    <figcaption>The start page: import or generate chapters, manage versions, print, with a live preview alongside.</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/NAMI/manage-chapters.png" width="1845" height="876" alt="The Manage Chapters panel listing chapters with checkboxes, expand buttons and delete buttons, next to a searchable chapter preview." loading="lazy">
+    <figcaption>Chapters can be added, reordered, deleted, or ticked in and out of a given printing.</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/NAMI/editing.png" width="1112" height="841" alt="A chapter open for editing, showing a cover image, an editable description, and buttons to add a paragraph, header, list item or subsection." loading="lazy">
+    <figcaption>Each chapter has a cover image, a description and nested sections, all editable in place.</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/NAMI/inline-edit.png" width="997" height="462" alt="A section heading being renamed in an inline text field with Save and Cancel buttons." loading="lazy">
+    <figcaption>Inline editing: click, type, save. No markup.</figcaption>
+  </figure>
+
+  <h2>The PDF</h2>
+  <figure>
+    <img src="/assets/NAMI/pdf-export.png" width="1687" height="690" alt="The exported PDF: a cover page over a forest photograph titled Resource Roadmap, followed by a two-page table of contents with page numbers." loading="lazy">
+    <figcaption>The export: cover page, then a table of contents with page numbers generated from the guide's structure. The guide text shown here is sample content.</figcaption>
+  </figure>
+  <figure>
+    <video controls preload="none" playsinline width="1280" height="666" poster="/assets/NAMI/export-poster.jpg">
+      <source src="/assets/NAMI/export-demo.mp4" type="video/mp4">
+    </video>
+    <figcaption>Exporting a guide to PDF (about one minute, no sound).</figcaption>
+  </figure>
+
+  <footer>&copy; <span id="y">2026</span> Conscious Robot LLC &middot; <a href="/">All projects</a></footer>
+</div>
+<script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
